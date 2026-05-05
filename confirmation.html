@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed &mdash; Chhima Hotel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🏨 Chhima<span>Hotel</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="booking.html">Group Booking</a>
+      <a href="index.html#amenities">Amenities</a>
+      <a href="index.html#testimonials">Reviews</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- CONFIRMATION PAGE -->
+<section class="confirmation-page">
+  <div class="container" style="max-width: 800px;">
+
+    <div class="confirmation-icon">&#10003;</div>
+    <h1>Booking Confirmed!</h1>
+    <p class="conf-subtitle">Your group reservation has been successfully submitted. A confirmation email will be sent shortly.</p>
+
+    <div class="confirmation-details" id="confirmationDetails">
+      <!-- Filled by JS from localStorage -->
+      <div class="conf-section">
+        <h3>Booking Reference</h3>
+        <div class="conf-row">
+          <span class="label">Reference Number</span>
+          <span class="value" id="confRef">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Booking Date</span>
+          <span class="value" id="confDate">—</span>
+        </div>
+      </div>
+
+      <div class="conf-section">
+        <h3>Group Information</h3>
+        <div class="conf-row">
+          <span class="label">Company</span>
+          <span class="value" id="confCompany">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Contact Person</span>
+          <span class="value" id="confContact">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Email</span>
+          <span class="value" id="confEmail">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Phone</span>
+          <span class="value" id="confPhone">—</span>
+        </div>
+      </div>
+
+      <div class="conf-section">
+        <h3>Stay Details</h3>
+        <div class="conf-row">
+          <span class="label">Check-in</span>
+          <span class="value" id="confCheckIn">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Check-out</span>
+          <span class="value" id="confCheckOut">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Room Type</span>
+          <span class="value" id="confRoomType">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Number of Guests</span>
+          <span class="value" id="confNumGuests">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Number of Nights</span>
+          <span class="value" id="confNights">—</span>
+        </div>
+      </div>
+
+      <div class="conf-section">
+        <h3>Guest List</h3>
+        <div class="conf-guest-list" id="confGuestList">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <div class="conf-section">
+        <h3>Payment Summary</h3>
+        <div class="conf-row">
+          <span class="label">Subtotal</span>
+          <span class="value" id="confSubtotal">—</span>
+        </div>
+        <div class="conf-row" id="confDiscountRow" style="display: none;">
+          <span class="label">Group Discount (15%)</span>
+          <span class="value" style="color: var(--success);" id="confDiscount">—</span>
+        </div>
+        <div class="conf-row">
+          <span class="label">Taxes & Fees</span>
+          <span class="value" id="confTax">—</span>
+        </div>
+        <div class="conf-row" style="font-weight: 800; font-size: 1.1rem; color: var(--primary); padding-top: 12px; border-top: 2px solid var(--gray-100);">
+          <span class="label">Total</span>
+          <span class="value" id="confTotal">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px; margin-bottom: 60px;">
+      <button class="btn btn-primary" onclick="window.print()">Print Confirmation</button>
+      <a href="index.html" class="btn btn-outline" style="color: var(--primary); border-color: var(--gray-300);">Back to Home</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">🏨 Chhima<span>Hotel</span></div>
+        <p>Premium business accommodation. Tailored for corporate travelers and groups.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms & Suites</a></li>
+          <li><a href="booking.html">Group Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Conference Rooms</a></li>
+          <li><a href="#">Airport Shuttle</a></li>
+          <li><a href="#">Restaurant</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123 Business Avenue</li>
+          <li>📞 +1 (555) 123-4567</li>
+          <li>📧 info@chhimahotel.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Chhima Hotel. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/confirmation.js"></script>
+</body>
+</html>

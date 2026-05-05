@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Booking &mdash; Chhima Hotel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🏨 Chhima<span>Hotel</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="booking.html" class="active">Group Booking</a>
+      <a href="index.html#amenities">Amenities</a>
+      <a href="index.html#testimonials">Reviews</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- BOOKING PAGE -->
+<section class="booking-page">
+  <div class="container">
+
+    <!-- PROGRESS -->
+    <div class="booking-progress" id="bookingProgress">
+      <div class="progress-step active" id="step1">
+        <div class="step-num">1</div>
+        <span>Group Details</span>
+      </div>
+      <div class="progress-connector" id="conn1"></div>
+      <div class="progress-step" id="step2">
+        <div class="step-num">2</div>
+        <span>Guest List</span>
+      </div>
+      <div class="progress-connector" id="conn2"></div>
+      <div class="progress-step" id="step3">
+        <div class="step-num">3</div>
+        <span>Review & Confirm</span>
+      </div>
+    </div>
+
+    <div class="booking-layout">
+      <div class="form-area">
+
+        <!-- STEP 1: GROUP DETAILS -->
+        <div class="form-card" id="formStep1">
+          <h2>Group Booking Details</h2>
+          <p class="form-subtitle">Tell us about your group stay — we'll tailor the experience for you.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyName">Company / Organization</label>
+              <input type="text" id="companyName" placeholder="e.g. TechVenture Inc." required>
+            </div>
+            <div class="form-group">
+              <label for="contactName">Contact Person</label>
+              <input type="text" id="contactName" placeholder="Full Name" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="email@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone Number</label>
+              <input type="tel" id="contactPhone" placeholder="+1 (555) 000-0000" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkIn">Check-in Date</label>
+              <input type="date" id="checkIn" required>
+            </div>
+            <div class="form-group">
+              <label for="checkOut">Check-out Date</label>
+              <input type="date" id="checkOut" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="numGuests">Number of Guests</label>
+              <select id="numGuests">
+                <option value="" disabled selected>Select number of guests</option>
+                <script>
+                  for (let i = 1; i <= 30; i++) {
+                    document.write(`<option value="${i}">${i} Guest${i > 1 ? 's' : ''}</option>`);
+                  }
+                </script>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="roomType">Preferred Room Type</label>
+              <select id="roomType">
+                <option value="standard-single" data-price="120">Standard Single — $120/night</option>
+                <option value="standard-double" data-price="150">Standard Double — $150/night</option>
+                <option value="deluxe-single" data-price="190">Deluxe Single — $190/night</option>
+                <option value="deluxe-double" data-price="230">Deluxe Double — $230/night</option>
+                <option value="executive" data-price="320">Executive Room — $320/night</option>
+                <option value="presidential-suite" data-price="550">Presidential Suite — $550/night</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="specialRequests">Special Requests (Optional)</label>
+              <textarea id="specialRequests" placeholder="Meeting room requirements, dietary preferences, accessibility needs, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <div></div>
+            <button class="btn btn-primary" onclick="goToStep(2)">Continue to Guest List &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: GUEST LIST -->
+        <div class="form-card" id="formStep2" style="display: none;">
+          <div class="guest-list-header">
+            <div>
+              <h2>Guest List</h2>
+              <p class="form-subtitle">Add each guest's information. We'll prepare personalized check-in for everyone.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="addGuest()">+ Add Guest</button>
+          </div>
+
+          <div id="guestList">
+            <!-- Guests added dynamically -->
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-outline" style="color: var(--primary); border-color: var(--gray-300);" onclick="goToStep(1)">&larr; Back</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Review Booking &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: REVIEW -->
+        <div class="form-card" id="formStep3" style="display: none;">
+          <h2>Review Your Booking</h2>
+          <p class="form-subtitle">Please review all details before confirming your group reservation.</p>
+
+          <div id="reviewContent">
+            <!-- Filled dynamically -->
+          </div>
+
+          <div style="margin-top: 24px; padding: 16px; background: var(--gray-100); border-radius: 8px;">
+            <label style="display: flex; align-items: start; gap: 10px; cursor: pointer;">
+              <input type="checkbox" id="agreeTerms" style="margin-top: 4px;">
+              <span style="font-size: .9rem; color: var(--gray-700);">I agree to the <a href="#" style="color: var(--primary); font-weight: 600;">booking terms and conditions</a>, including the cancellation policy. I confirm that all guest information provided is accurate.</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-outline" style="color: var(--primary); border-color: var(--gray-300);" onclick="goToStep(2)">&larr; Back</button>
+            <button class="btn btn-success btn-lg" id="confirmBtn" onclick="confirmBooking()">Confirm Booking</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COST SIDEBAR -->
+      <div class="cost-sidebar" id="costSidebar">
+        <h3>Booking Summary</h3>
+        <div id="costBreakdown">
+          <div class="cost-line">
+            <span>Room Type</span>
+            <span id="summaryRoom">Standard Single</span>
+          </div>
+          <div class="cost-line">
+            <span>Guests</span>
+            <span id="summaryGuests">—</span>
+          </div>
+          <div class="cost-line">
+            <span>Nights</span>
+            <span id="summaryNights">—</span>
+          </div>
+          <div class="cost-line">
+            <span>Price/Room/Night</span>
+            <span id="summaryPrice">$120</span>
+          </div>
+          <div class="cost-line">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">$0</span>
+          </div>
+          <div class="cost-line" id="discountLine" style="display: none; color: var(--success);">
+            <span>Group Discount (15%)</span>
+            <span id="summaryDiscount">-$0</span>
+          </div>
+          <div class="cost-line">
+            <span>Taxes & Fees (12%)</span>
+            <span id="summaryTax">$0</span>
+          </div>
+        </div>
+        <div class="cost-total">
+          <span>Total</span>
+          <span id="summaryTotal">$0</span>
+        </div>
+        <p style="font-size: .8rem; color: var(--gray-500); margin-top: 16px; text-align: center;">
+          Free cancellation up to 48 hours before check-in
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">🏨 Chhima<span>Hotel</span></div>
+        <p>Premium business accommodation. Tailored for corporate travelers and groups.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms & Suites</a></li>
+          <li><a href="booking.html">Group Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Conference Rooms</a></li>
+          <li><a href="#">Airport Shuttle</a></li>
+          <li><a href="#">Restaurant</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123 Business Avenue</li>
+          <li>📞 +1 (555) 123-4567</li>
+          <li>📧 info@chhimahotel.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Chhima Hotel. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
