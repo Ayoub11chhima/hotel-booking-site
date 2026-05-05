@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms & Suites &mdash; Grand Horizon Hotel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">🏨 Grand<span>Horizon</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="rooms.html" class="active">Rooms</a>
+      <a href="booking.html">Group Booking</a>
+      <a href="index.html#amenities">Amenities</a>
+      <a href="index.html#testimonials">Reviews</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ROOMS PAGE -->
+<section class="rooms-page">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Accommodation</div>
+      <h2>Our Rooms & Suites</h2>
+      <p>Choose from a variety of luxurious rooms designed for the discerning business traveler</p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <select id="filterType" onchange="filterRooms()">
+        <option value="all">All Room Types</option>
+        <option value="standard">Standard</option>
+        <option value="deluxe">Deluxe</option>
+        <option value="executive">Executive</option>
+        <option value="suite">Suite</option>
+      </select>
+      <select id="filterPrice" onchange="filterRooms()">
+        <option value="all">Any Price</option>
+        <option value="0-150">Under $150</option>
+        <option value="150-250">$150 - $250</option>
+        <option value="250-500">$250 - $500</option>
+        <option value="500+">$500+</option>
+      </select>
+      <select id="filterGuests" onchange="filterRooms()">
+        <option value="all">Any Capacity</option>
+        <option value="1">1 Guest</option>
+        <option value="2">2 Guests</option>
+        <option value="3">3+ Guests</option>
+      </select>
+    </div>
+
+    <!-- ROOMS GRID -->
+    <div class="rooms-grid" id="roomsGrid">
+
+      <!-- Standard Single -->
+      <div class="room-card fade-in" data-type="standard" data-price="120" data-guests="1">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Standard Single Room">
+          <span class="room-badge">Best Value</span>
+        </div>
+        <div class="room-info">
+          <h3>Standard Single</h3>
+          <p class="room-desc">Comfortable room with all essentials for a productive business stay.</p>
+          <div class="room-features">
+            <span>👤 1 Guest</span>
+            <span>📐 22m²</span>
+            <span>📶 Free WiFi</span>
+            <span>☕ Coffee Maker</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">$120 <small>/night</small></div>
+            <a href="booking.html?room=standard-single&price=120" class="btn btn-primary btn-sm">Select</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Double -->
+      <div class="room-card fade-in" data-type="standard" data-price="150" data-guests="2">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80" alt="Standard Double Room">
+        </div>
+        <div class="room-info">
+          <h3>Standard Double</h3>
+          <p class="room-desc">Spacious room with double bed, ideal for extended business trips.</p>
+          <div class="room-features">
+            <span>👥 2 Guests</span>
+            <span>📐 28m²</span>
+            <span>📶 Free WiFi</span>
+            <span>🖥️ Work Desk</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">$150 <small>/night</small></div>
+            <a href="booking.html?room=standard-double&price=150" class="btn btn-primary btn-sm">Select</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deluxe Single -->
+      <div class="room-card fade-in" data-type="deluxe" data-price="190" data-guests="1">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Deluxe Single Room">
+          <span class="room-badge">Popular</span>
+        </div>
+        <div class="room-info">
+          <h3>Deluxe Single</h3>
+          <p class="room-desc">Upgraded room with city view and premium amenities for maximum comfort.</p>
+          <div class="room-features">
+            <span>👤 1 Guest</span>
+            <span>📐 30m²</span>
+            <span>🌆 City View</span>
+            <span>🛁 Bathtub</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">$190 <small>/night</small></div>
+            <a href="booking.html?room=deluxe-single&price=190" class="btn btn-primary btn-sm">Select</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deluxe Double -->
+      <div class="room-card fade-in" data-type="deluxe" data-price="230" data-guests="2">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Deluxe Double Room">
+        </div>
+        <div class="room-info">
+          <h3>Deluxe Double</h3>
+          <p class="room-desc">Premium room with lounge area, perfect for team leaders and managers.</p>
+          <div class="room-features">
+            <span>👥 2 Guests</span>
+            <span>📐 35m²</span>
+            <span>🌆 City View</span>
+            <span>🛋️ Lounge Area</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">$230 <small>/night</small></div>
+            <a href="booking.html?room=deluxe-double&price=230" class="btn btn-primary btn-sm">Select</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Room -->
+      <div class="room-card fade-in" data-type="executive" data-price="320" data-guests="2">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&q=80" alt="Executive Room">
+          <span class="room-badge">Executive</span>
+        </div>
+        <div class="room-info">
+          <h3>Executive Room</h3>
+          <p class="room-desc">Top-tier room with executive lounge access and premium business amenities.</p>
+          <div class="room-features">
+            <span>👥 2 Guests</span>
+            <span>📐 42m²</span>
+            <span>🏢 Lounge Access</span>
+            <span>🍷 Mini Bar</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">$320 <small>/night</small></div>
+            <a href="booking.html?room=executive&price=320" class="btn btn-primary btn-sm">Select</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Presidential Suite -->
+      <div class="room-card fade-in" data-type="suite" data-price="550" data-guests="3">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=600&q=80" alt="Presidential Suite">
+          <span class="room-badge">Premium</span>
+        </div>
+        <div class="room-info">
+          <h3>Presidential Suite</h3>
+          <p class="room-desc">Our finest accommodation with separate living area, perfect for VIP guests and executives.</p>
+          <div class="room-features">
+            <span>👥 3 Guests</span>
+            <span>📐 75m²</span>
+            <span>🌃 Panoramic View</span>
+            <span>🛎️ Butler Service</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">$550 <small>/night</small></div>
+            <a href="booking.html?room=presidential-suite&price=550" class="btn btn-primary btn-sm">Select</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GROUP NOTE -->
+    <div style="text-align: center; margin-top: 48px; padding: 32px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);">
+      <h3 style="color: var(--primary); margin-bottom: 12px;">Planning a Group Stay?</h3>
+      <p style="color: var(--gray-500); margin-bottom: 20px;">Book 10+ rooms and receive a 15% group discount plus complimentary meeting room access.</p>
+      <a href="booking.html" class="btn btn-primary">Start Group Booking &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">🏨 Grand<span>Horizon</span></div>
+        <p>Premium business accommodation in the heart of the city. Tailored for corporate travelers and groups.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms & Suites</a></li>
+          <li><a href="booking.html">Group Booking</a></li>
+          <li><a href="index.html#amenities">Amenities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Conference Rooms</a></li>
+          <li><a href="#">Airport Shuttle</a></li>
+          <li><a href="#">Restaurant</a></li>
+          <li><a href="#">Wellness & Spa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123 Business Avenue</li>
+          <li>📞 +1 (555) 123-4567</li>
+          <li>📧 info@grandhorizon.com</li>
+          <li>🕐 Open 24/7</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Grand Horizon Hotel. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/rooms.js"></script>
+</body>
+</html>
