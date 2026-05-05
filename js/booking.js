@@ -16,7 +16,7 @@ const roomPrices = {
 // Initialize
 (function init() {
   // Set min dates
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateString();
   const checkIn = document.getElementById('checkIn');
   const checkOut = document.getElementById('checkOut');
   if (checkIn) checkIn.min = today;
@@ -41,9 +41,9 @@ const roomPrices = {
       if (checkIn.value) {
         const next = new Date(checkIn.value + 'T00:00:00');
         next.setDate(next.getDate() + 1);
-        checkOut.min = next.toISOString().split('T')[0];
+        checkOut.min = localDateString(next);
         if (checkOut.value && checkOut.value <= checkIn.value) {
-          checkOut.value = next.toISOString().split('T')[0];
+          checkOut.value = localDateString(next);
         }
         updateCostSummary();
       }
@@ -303,10 +303,10 @@ function buildReview() {
   let html = `
     <div class="conf-section">
       <h3>Company Details</h3>
-      <div class="conf-row"><span class="label">Company</span><span class="value">${company}</span></div>
-      <div class="conf-row"><span class="label">Contact</span><span class="value">${contact}</span></div>
-      <div class="conf-row"><span class="label">Email</span><span class="value">${email}</span></div>
-      <div class="conf-row"><span class="label">Phone</span><span class="value">${phone}</span></div>
+      <div class="conf-row"><span class="label">Company</span><span class="value">${escapeHTML(company)}</span></div>
+      <div class="conf-row"><span class="label">Contact</span><span class="value">${escapeHTML(contact)}</span></div>
+      <div class="conf-row"><span class="label">Email</span><span class="value">${escapeHTML(email)}</span></div>
+      <div class="conf-row"><span class="label">Phone</span><span class="value">${escapeHTML(phone)}</span></div>
     </div>
     <div class="conf-section">
       <h3>Stay Details</h3>
@@ -321,8 +321,8 @@ function buildReview() {
       <div class="conf-guest-list">
         ${guests.map((g, i) => `
           <div class="conf-guest">
-            <span><strong>${i+1}.</strong> ${g.name}</span>
-            <span>${g.email}</span>
+            <span><strong>${i+1}.</strong> ${escapeHTML(g.name)}</span>
+            <span>${escapeHTML(g.email)}</span>
           </div>
         `).join('')}
       </div>
@@ -333,7 +333,7 @@ function buildReview() {
     html += `
       <div class="conf-section">
         <h3>Special Requests</h3>
-        <p style="color: var(--gray-700); font-size: .95rem;">${specialReqs}</p>
+        <p style="color: var(--gray-700); font-size: .95rem;">${escapeHTML(specialReqs)}</p>
       </div>
     `;
   }

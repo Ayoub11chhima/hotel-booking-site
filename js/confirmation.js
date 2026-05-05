@@ -38,8 +38,8 @@
   if (data.guests && data.guests.length > 0) {
     guestListEl.innerHTML = data.guests.map((g, i) => `
       <div class="conf-guest">
-        <span><strong>${i + 1}.</strong> ${g.name}</span>
-        <span>${g.email}</span>
+        <span><strong>${i + 1}.</strong> ${escapeHTML(g.name)}</span>
+        <span>${escapeHTML(g.email)}</span>
       </div>
     `).join('');
   } else {
